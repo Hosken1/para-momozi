@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uma mensagem por dia</title>
+  <meta name="description" content="Uma mensagem nova, só para você, todos os dias.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cena">
+    <header class="topo">
+      <h1 id="titulo">Para você</h1>
+      <p class="sub">Uma mensagem por dia. Só uma.</p>
+    </header>
+
+    <section class="bilhete" id="bilhete" aria-labelledby="titulo">
+      <div class="papel">
+        <p class="mensagem" id="mensagem" aria-live="polite">
+          A mensagem de hoje ainda está fechada.
+        </p>
+        <p class="assinatura" id="assinatura" hidden>com amor</p>
+      </div>
+    </section>
+
+    <button class="botao" id="botao" type="button">Abrir a mensagem de hoje</button>
+
+    <p class="status" id="status" role="status"></p>
+    <p class="contador" id="contador" hidden>
+      Próxima mensagem em <time id="tempo">--:--:--</time>
+    </p>
+  </main>
+
+  <script src="mensagens.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

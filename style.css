@@ -1,0 +1,171 @@
+:root {
+  --noite: #2b1020;
+  --noite-clara: #3d1830;
+  --papel: #f7e6df;
+  --papel-sombra: #e9cfc7;
+  --tinta: #4a1b2c;
+  --rosa: #e4577a;
+  --rosa-escuro: #c63f63;
+  --suave: #c9a0ae;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { min-height: 100%; }
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--noite-clara) 0%, var(--noite) 70%);
+  background-attachment: fixed;
+  color: var(--papel);
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+}
+
+.cena {
+  min-height: 100vh;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.topo h1 {
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  margin-top: 0.25rem;
+  color: var(--suave);
+  font-size: 1rem;
+}
+
+/* ---------- Bilhete ---------- */
+
+.bilhete {
+  width: 100%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+  transform: rotate(-1.2deg);
+}
+
+.papel {
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2.05rem,
+      rgba(74, 27, 44, 0.12) 2.05rem,
+      rgba(74, 27, 44, 0.12) calc(2.05rem + 1px)
+    ),
+    var(--papel);
+  color: var(--tinta);
+  border-radius: 4px;
+  padding: 2.25rem 1.75rem 1.75rem;
+  min-height: 15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  position: relative;
+}
+
+/* dobra no canto */
+.papel::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: linear-gradient(135deg, var(--papel-sombra) 50%, transparent 50%);
+  border-top-left-radius: 4px;
+}
+
+.mensagem {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  font-size: clamp(1.7rem, 6vw, 2.15rem);
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.bilhete:not(.aberto) .mensagem {
+  opacity: 0.55;
+}
+
+.assinatura {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  font-size: 1.5rem;
+  text-align: right;
+  color: var(--rosa-escuro);
+}
+
+/* A única animação: o bilhete se revela quando ela clica */
+.bilhete.revelando .papel {
+  animation: revelar 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes revelar {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(-0.5rem); }
+  to   { clip-path: inset(0 0 0 0);    transform: translateY(0); }
+}
+
+/* ---------- Botão e status ---------- */
+
+.botao {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.05rem;
+  background: var(--rosa);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--rosa-escuro);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.botao:hover:not(:disabled) { transform: translateY(1px); box-shadow: 0 5px 0 var(--rosa-escuro); }
+.botao:active:not(:disabled) { transform: translateY(6px); box-shadow: 0 0 0 var(--rosa-escuro); }
+
+.botao:disabled {
+  background: var(--noite-clara);
+  color: var(--suave);
+  box-shadow: none;
+  cursor: not-allowed;
+  border: 1px solid rgba(201, 160, 174, 0.35);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--papel);
+  outline-offset: 4px;
+}
+
+.status {
+  color: var(--suave);
+  min-height: 1.5em;
+}
+
+.contador {
+  font-size: 1.1rem;
+}
+
+.contador time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--papel);
+}
+
+/* ---------- Acessibilidade ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .bilhete.revelando .papel { animation: none; }
+  .botao { transition: none; }
+}
