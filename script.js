@@ -143,6 +143,11 @@ function mostrarFoto() {
 // Se a imagem não existir (arquivo esquecido no GitHub), esconde em vez de mostrar um ícone quebrado
 $foto.addEventListener("error", ocultarFoto);
 
+// Foto deitada (paisagem) ganha uma polaroid mais larga
+$foto.addEventListener("load", () => {
+  $fotoBox.classList.toggle("paisagem", $foto.naturalWidth > $foto.naturalHeight);
+});
+
 function mostrarMensagem(animar) {
   mostrarFoto();
   $mensagem.textContent = textoDeHoje();

@@ -447,6 +447,12 @@ const FOTOS = [
   { arquivo: "fotos/foto-07.jpg", legenda: "eu te amo mais que tudo minha princesa" },
   { arquivo: "fotos/foto-08.jpg", legenda: "melhor parte da minha vida é te ter" },
   { arquivo: "fotos/foto-09.jpg", legenda: "por nos e pelos nossos" },
-  { arquivo: "fotos/foto-10.jpg", legenda: "quem é o amor da minha vida?" }
+  { arquivo: "fotos/foto-10.jpg", legenda: "quem é o amor da minha vida?" },
+    { arquivo: "fotos/foto-11.jpg", legenda: "pra sempre minha princesa" },
+  { arquivo: "fotos/foto-12.jpg", legenda: "baixinha do meu coração" },
+  { arquivo: "fotos/foto-13.jpg", legenda: "só minha" },
+  { arquivo: "fotos/foto-14.jpg", legenda: "meu amor" },
+  { arquivo: "fotos/foto-15.jpg", legenda: "minha vida" },
+  { arquivo: "fotos/foto-16.jpg", legenda: "meu tesouro" }
 ];
 

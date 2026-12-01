@@ -178,9 +178,13 @@ body {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
   background: #eee;
+}
+
+/* Foto deitada (paisagem): polaroid mais larga */
+.polaroid.paisagem {
+  width: min(88%, 19rem);
+  transform: rotate(-1.5deg);
 }
 
 .polaroid figcaption,
@@ -244,26 +248,28 @@ body {
 .seta { font-size: 2.4rem; padding: 0.5rem 0.6rem; }
 
 .grade {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: 0.6rem;
+  column-width: 8.5rem;
+  column-gap: 0.6rem;
 }
 
 .miniatura {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.6rem;
+  break-inside: avoid;
   border: 0;
   padding: 0;
   background: none;
   cursor: pointer;
   border-radius: 6px;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
 }
 
 .miniatura img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block;
+  background: #2b1020;
   transition: transform 0.2s ease;
 }
 
