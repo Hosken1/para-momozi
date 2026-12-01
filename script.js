@@ -3,6 +3,8 @@
    - 1 mensagem por dia (controlado com localStorage)
    - cronômetro até a meia-noite
    - não repete frases até todas terem sido usadas
+   - mensagens especiais em datas importantes (ver mensagens.js)
+   - foto surpresa de vez em quando + galeria "Nossas lembranças"
    ============================================================ */
 
 // ✏️ Personalize aqui
@@ -22,6 +24,11 @@ const $botao = document.getElementById("botao");
 const $status = document.getElementById("status");
 const $contador = document.getElementById("contador");
 const $tempo = document.getElementById("tempo");
+const $fotoBox = document.getElementById("fotoBox");
+const $foto = document.getElementById("foto");
+const $legenda = document.getElementById("legenda");
+
+const temFotos = typeof FOTOS !== "undefined" && FOTOS.length > 0;
 
 /* ---------- Armazenamento (com proteção) ---------- */
 function lerEstado() {
@@ -46,7 +53,7 @@ function salvarEstado(estado) {
 }
 
 function vazio() {
-  return { data: null, indice: null, usadas: [] };
+  return { data: null, indice: null, usadas: [], especial: null, foto: null };
 }
 
 /* ---------- Datas ---------- */
@@ -89,16 +96,56 @@ function sortear(estado) {
   return estado;
 }
 
+/* ---------- Datas especiais ---------- */
+// Se o dia informado (padrão: hoje) for especial, devolve a mensagem; senão, null
+function buscarEspecial(d = new Date()) {
+  if (typeof DATAS_ESPECIAIS === "undefined") return null;
+  for (const e of DATAS_ESPECIAIS) {
+    if (e.dia === d.getDate() && e.mes === d.getMonth() + 1) {
+      const anos = d.getFullYear() - e.ano;
+      if (anos >= 1) return e.mensagem(anos);
+    }
+  }
+  return null;
+}
+
 /* ---------- Interface ---------- */
 let estado = lerEstado();
 let timer = null;
 
 function jaAbriuHoje() {
-  return estado.data === hojeChave() && estado.indice !== null;
+  return estado.data === hojeChave() && (estado.indice !== null || !!estado.especial);
 }
 
+function textoDeHoje() {
+  return estado.especial || MENSAGENS[estado.indice];
+}
+
+function textoStatus() {
+  return estado.especial
+    ? "Hoje é um dia especial 💌"
+    : `Mensagem ${estado.usadas.length} de ${MENSAGENS.length} neste ciclo.`;
+}
+
+function ocultarFoto() {
+  $fotoBox.hidden = true;
+}
+
+function mostrarFoto() {
+  const f = temFotos && estado.foto != null ? FOTOS[estado.foto] : null;
+  if (!f) return ocultarFoto();
+  $foto.src = f.arquivo;
+  $legenda.textContent = f.legenda || "";
+  $legenda.hidden = !f.legenda;
+  $fotoBox.hidden = false;
+}
+
+// Se a imagem não existir (arquivo esquecido no GitHub), esconde em vez de mostrar um ícone quebrado
+$foto.addEventListener("error", ocultarFoto);
+
 function mostrarMensagem(animar) {
-  $mensagem.textContent = MENSAGENS[estado.indice];
+  mostrarFoto();
+  $mensagem.textContent = textoDeHoje();
   $assinatura.textContent = ASSINATURA;
   $assinatura.hidden = false;
   $bilhete.classList.add("aberto");
@@ -111,6 +158,7 @@ function mostrarMensagem(animar) {
 }
 
 function mostrarFechado() {
+  ocultarFoto();
   $mensagem.textContent = "A mensagem de hoje ainda está fechada.";
   $assinatura.hidden = true;
   $bilhete.classList.remove("aberto", "revelando");
@@ -121,7 +169,7 @@ function atualizarTela() {
     mostrarMensagem(false);
     $botao.disabled = true;
     $botao.textContent = "Volte amanhã";
-    $status.textContent = `Mensagem ${estado.usadas.length} de ${MENSAGENS.length} neste ciclo.`;
+    $status.textContent = textoStatus();
     $contador.hidden = false;
     iniciarCronometro();
   } else {
@@ -137,7 +185,22 @@ function atualizarTela() {
 function abrir() {
   if (jaAbriuHoje()) return;
 
-  estado = sortear(estado);
+  const especial = buscarEspecial();
+  if (especial) {
+    // Dia especial: mostra a mensagem da data e não gasta uma frase do sorteio
+    estado.data = hojeChave();
+    estado.especial = especial;
+    estado.foto = null;
+  } else {
+    estado = sortear(estado);
+    estado.especial = null;
+    // Foto surpresa: a cada FOTO_A_CADA mensagens, seguindo a ordem da lista
+    const cada = typeof FOTO_A_CADA === "number" ? FOTO_A_CADA : 0;
+    estado.foto =
+      temFotos && cada > 0 && estado.usadas.length % cada === 0
+        ? (estado.usadas.length / cada - 1) % FOTOS.length
+        : null;
+  }
   const salvou = salvarEstado(estado);
 
   mostrarMensagem(true);
@@ -145,7 +208,7 @@ function abrir() {
   $botao.textContent = "Volte amanhã";
   $contador.hidden = false;
   $status.textContent = salvou
-    ? `Mensagem ${estado.usadas.length} de ${MENSAGENS.length} neste ciclo.`
+    ? textoStatus()
     : "Seu navegador não permitiu salvar. A mensagem pode mudar se a página for recarregada.";
   iniciarCronometro();
 }
@@ -169,6 +232,83 @@ function iniciarCronometro() {
 function pararCronometro() {
   if (timer) clearInterval(timer);
   timer = null;
+}
+
+/* ---------- Galeria "Nossas lembranças" ---------- */
+const $abrirGaleria = document.getElementById("abrirGaleria");
+const $galeria = document.getElementById("galeria");
+const $grade = document.getElementById("grade");
+const $fecharGaleria = document.getElementById("fecharGaleria");
+const $lightbox = document.getElementById("lightbox");
+const $lbImg = document.getElementById("lbImg");
+const $lbLegenda = document.getElementById("lbLegenda");
+const $lbFechar = document.getElementById("lbFechar");
+const $lbAnterior = document.getElementById("lbAnterior");
+const $lbProxima = document.getElementById("lbProxima");
+let fotoAberta = 0;
+
+function montarGrade() {
+  $grade.textContent = "";
+  FOTOS.forEach((f, i) => {
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "miniatura";
+    botao.setAttribute("aria-label", `Abrir foto ${i + 1}`);
+    const img = document.createElement("img");
+    img.src = f.arquivo;
+    img.alt = f.legenda || `Foto ${i + 1}`;
+    img.loading = "lazy";
+    botao.appendChild(img);
+    botao.addEventListener("click", () => abrirFoto(i));
+    $grade.appendChild(botao);
+  });
+}
+
+function abrirFoto(i) {
+  const n = FOTOS.length;
+  fotoAberta = (i + n) % n;
+  const f = FOTOS[fotoAberta];
+  $lbImg.src = f.arquivo;
+  $lbImg.alt = f.legenda || `Foto ${fotoAberta + 1} de ${n}`;
+  $lbLegenda.textContent = f.legenda || "";
+  $lbLegenda.hidden = !f.legenda;
+  $lightbox.hidden = false;
+  $lbFechar.focus();
+}
+
+function fecharFoto() {
+  $lightbox.hidden = true;
+}
+
+function abrirGaleria() {
+  if (!$grade.children.length) montarGrade();
+  if (typeof $galeria.showModal === "function") $galeria.showModal();
+  else $galeria.setAttribute("open", "");
+}
+
+if (temFotos) {
+  $abrirGaleria.hidden = false;
+  $abrirGaleria.addEventListener("click", abrirGaleria);
+  $fecharGaleria.addEventListener("click", () => $galeria.close());
+  $galeria.addEventListener("click", (e) => {
+    if (e.target === $galeria) $galeria.close(); // clique fora da caixa
+  });
+  $galeria.addEventListener("cancel", (e) => {
+    // Esc: primeiro fecha a foto grande, depois a galeria
+    if (!$lightbox.hidden) {
+      e.preventDefault();
+      fecharFoto();
+    }
+  });
+  $galeria.addEventListener("close", fecharFoto);
+  $lbFechar.addEventListener("click", fecharFoto);
+  $lbAnterior.addEventListener("click", () => abrirFoto(fotoAberta - 1));
+  $lbProxima.addEventListener("click", () => abrirFoto(fotoAberta + 1));
+  document.addEventListener("keydown", (e) => {
+    if ($lightbox.hidden) return;
+    if (e.key === "ArrowLeft") abrirFoto(fotoAberta - 1);
+    if (e.key === "ArrowRight") abrirFoto(fotoAberta + 1);
+  });
 }
 
 /* ---------- Início ---------- */

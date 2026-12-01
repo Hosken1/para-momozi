@@ -163,9 +163,158 @@ body {
   color: var(--papel);
 }
 
+/* ---------- Foto surpresa (polaroid) ---------- */
+
+.polaroid {
+  align-self: center;
+  width: min(62%, 13rem);
+  background: #fff;
+  padding: 0.55rem 0.55rem 0.7rem;
+  box-shadow: 0 4px 12px rgba(74, 27, 44, 0.28);
+  transform: rotate(2deg);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #eee;
+}
+
+.polaroid figcaption,
+.lightbox figcaption {
+  font-family: "Caveat", "Segoe Script", "Bradley Hand", cursive;
+  font-size: 1.3rem;
+  text-align: center;
+  padding-top: 0.35rem;
+}
+
+.polaroid figcaption { color: var(--tinta); }
+
+/* ---------- Galeria ---------- */
+
+.botao-secundario {
+  font: inherit;
+  background: transparent;
+  color: var(--papel);
+  border: 1px solid rgba(201, 160, 174, 0.5);
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+}
+
+.botao-secundario:hover { background: rgba(247, 230, 223, 0.08); }
+
+.galeria {
+  width: min(94vw, 42rem);
+  max-height: 90vh;
+  margin: auto;
+  padding: 1.25rem;
+  border: 1px solid rgba(201, 160, 174, 0.3);
+  border-radius: 12px;
+  background: var(--noite-clara);
+  color: var(--papel);
+  overflow: auto;
+}
+
+.galeria::backdrop { background: rgba(20, 6, 14, 0.82); }
+
+.galeria-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.galeria-topo h2 { font-size: 1.4rem; font-weight: 600; }
+
+.fechar,
+.seta {
+  font: inherit;
+  background: none;
+  border: 0;
+  color: var(--papel);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.fechar { font-size: 1.4rem; padding: 0.25rem 0.6rem; }
+.seta { font-size: 2.4rem; padding: 0.5rem 0.6rem; }
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+.miniatura {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 6px;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+}
+
+.miniatura img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.miniatura:hover img { transform: scale(1.04); }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(15, 4, 10, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 1rem;
+}
+
+.lightbox[hidden] { display: none; }
+
+.lightbox figure {
+  max-width: min(calc(100vw - 7rem), 30rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.lightbox .fechar {
+  position: absolute;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: 0.75rem;
+}
+
+.botao-secundario:focus-visible,
+.fechar:focus-visible,
+.seta:focus-visible,
+.miniatura:focus-visible {
+  outline: 3px solid var(--papel);
+  outline-offset: 2px;
+}
+
 /* ---------- Acessibilidade ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .bilhete.revelando .papel { animation: none; }
   .botao { transition: none; }
+  .miniatura img { transition: none; }
 }

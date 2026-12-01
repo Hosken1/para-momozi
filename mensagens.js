@@ -389,3 +389,64 @@ const MENSAGENS = [
   "Eu te amo, hoje e em todos os dias do ano.",
   "Que o seu dia seja tão bom quanto você me faz sentir."
 ];
+
+/* ============================================================
+   DATAS ESPECIAIS
+   Nesses dias, em vez de uma frase sorteada, aparece a mensagem
+   abaixo (e a frase sorteada NÃO é gasta). Acontece todo ano.
+
+   dia / mes : a data (ex.: 5 de setembro = dia 5, mes 9)
+   ano       : o ano em que tudo começou (serve para contar os anos)
+   mensagem  : função que recebe "n" = quantos anos se passaram
+
+   Para adicionar outra data, copie um bloco { ... }, e mude os dados.
+   Use crases (`) nos textos para poder usar ${n}.
+   ============================================================ */
+
+const anosTexto = (n) => (n === 1 ? "1 ano" : `${n} anos`);
+
+const DATAS_ESPECIAIS = [
+  {
+    // Aniversário da Érica (05/09/2005)
+    dia: 5, mes: 9, ano: 2005,
+    mensagem: (n) =>
+      `Parabéns, meu amor! Hoje você faz ${n} anos, e eu fico muito feliz de poder celebrar esse dia com você. Que o seu novo ano seja leve, cheio de carinho e de tudo o que você merece. Você é muito especial pra mim. 🎂`
+  },
+  {
+    // Quando nos vimos pessoalmente (28/10/2026)
+    dia: 28, mes: 10, ano: 2026,
+    mensagem: (n) =>
+      `Hoje faz ${anosTexto(n)} que a gente se viu pessoalmente pela primeira vez. Foi um dia que eu nunca vou esquecer, e eu faria tudo de novo. 💌`
+  },
+  {
+    // Quando nos conhecemos pela internet (10/01/2019)
+    dia: 10, mes: 1, ano: 2019,
+    mensagem: (n) =>
+      `Hoje faz ${anosTexto(n)} que a gente se conheceu pela internet. Quem diria que aquele primeiro contato viraria tudo isso? Obrigado por cada conversa desde então. ✨`
+  }
+];
+
+/* ============================================================
+   FOTOS
+   - Uma foto surpresa aparece no bilhete a cada FOTO_A_CADA mensagens.
+   - Todas ficam no botão "Nossas lembranças".
+   - As imagens ficam na pasta "fotos" (envie a pasta inteira ao GitHub).
+   - legenda é opcional: escreva algo curto, ex.: "Nosso primeiro encontro".
+   Para adicionar uma foto: coloque o arquivo em "fotos" e uma linha nova abaixo.
+   ============================================================ */
+
+const FOTO_A_CADA = 7;
+
+const FOTOS = [
+  { arquivo: "fotos/foto-01.jpg", legenda: "que saudades de estar contigo" },
+  { arquivo: "fotos/foto-02.jpg", legenda: "sabe que eu te amo mais, né" },
+  { arquivo: "fotos/foto-03.jpg", legenda: "amor da minha vida!" },
+  { arquivo: "fotos/foto-04.jpg", legenda: "eu e voce pra sempre!" },
+  { arquivo: "fotos/foto-05.jpg", legenda: "minha princesa, eu te amo" },
+  { arquivo: "fotos/foto-06.jpg", legenda: "cunvencida do meu coração" },
+  { arquivo: "fotos/foto-07.jpg", legenda: "eu te amo mais que tudo minha princesa" },
+  { arquivo: "fotos/foto-08.jpg", legenda: "melhor parte da minha vida é te ter" },
+  { arquivo: "fotos/foto-09.jpg", legenda: "por nos e pelos nossos" },
+  { arquivo: "fotos/foto-10.jpg", legenda: "quem é o amor da minha vida?" }
+];
+

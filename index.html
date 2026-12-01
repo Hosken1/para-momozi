@@ -19,6 +19,10 @@
 
     <section class="bilhete" id="bilhete" aria-labelledby="titulo">
       <div class="papel">
+        <figure class="polaroid" id="fotoBox" hidden>
+          <img id="foto" alt="Uma foto de nós dois" width="750" height="1000">
+          <figcaption id="legenda" hidden></figcaption>
+        </figure>
         <p class="mensagem" id="mensagem" aria-live="polite">
           A mensagem de hoje ainda está fechada.
         </p>
@@ -32,7 +36,29 @@
     <p class="contador" id="contador" hidden>
       Próxima mensagem em <time id="tempo">--:--:--</time>
     </p>
+
+    <button class="botao-secundario" id="abrirGaleria" type="button" hidden>
+      💞 Nossas lembranças
+    </button>
   </main>
+
+  <dialog class="galeria" id="galeria" aria-labelledby="galeriaTitulo">
+    <div class="galeria-topo">
+      <h2 id="galeriaTitulo">Nossas lembranças</h2>
+      <button type="button" class="fechar" id="fecharGaleria" aria-label="Fechar">✕</button>
+    </div>
+    <div class="grade" id="grade"></div>
+
+    <div class="lightbox" id="lightbox" hidden>
+      <button type="button" class="fechar" id="lbFechar" aria-label="Fechar foto">✕</button>
+      <button type="button" class="seta" id="lbAnterior" aria-label="Foto anterior">‹</button>
+      <figure>
+        <img id="lbImg" alt="">
+        <figcaption id="lbLegenda" hidden></figcaption>
+      </figure>
+      <button type="button" class="seta" id="lbProxima" aria-label="Próxima foto">›</button>
+    </div>
+  </dialog>
 
   <script src="mensagens.js"></script>
   <script src="script.js"></script>
