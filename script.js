@@ -1,17 +1,8 @@
-/* ============================================================
-   Mensagem diária
-   - 1 mensagem por dia (controlado com localStorage)
-   - cronômetro até a meia-noite
-   - não repete frases até todas terem sido usadas
-   - mensagens especiais em datas importantes (ver mensagens.js)
-   - foto surpresa de vez em quando + galeria "Nossas lembranças"
-   ============================================================ */
 
-// ✏️ Personalize aqui
-const NOME = "Érica";                 // ex.: "Maria" (deixe vazio para só "Para você")
-const ASSINATURA = "com amor, Vitor";   // aparece no fim do bilhete
 
-// As frases ficam no arquivo mensagens.js (const MENSAGENS)
+const NOME = "Érica";                 
+const ASSINATURA = "com amor, Vitor";  
+
 
 const CHAVE = "mensagem-diaria:v2";
 
@@ -96,8 +87,6 @@ function sortear(estado) {
   return estado;
 }
 
-/* ---------- Datas especiais ---------- */
-// Se o dia informado (padrão: hoje) for especial, devolve a mensagem; senão, null
 function buscarEspecial(d = new Date()) {
   if (typeof DATAS_ESPECIAIS === "undefined") return null;
   for (const e of DATAS_ESPECIAIS) {
