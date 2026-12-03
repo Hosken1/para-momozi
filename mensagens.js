@@ -1,9 +1,4 @@
-/* ============================================================
-   365 mensagens (uma para cada dia do ano).
-   Para editar: troque o texto entre aspas, mantendo a vírgula no fim.
-   Para adicionar: coloque uma nova linha antes do "];".
-   Evite usar aspas duplas (") dentro de uma frase.
-   ============================================================ */
+
 
 const MENSAGENS = [
   // Carinho
@@ -390,18 +385,6 @@ const MENSAGENS = [
   "Que o seu dia seja tão bom quanto você me faz sentir."
 ];
 
-/* ============================================================
-   DATAS ESPECIAIS
-   Nesses dias, em vez de uma frase sorteada, aparece a mensagem
-   abaixo (e a frase sorteada NÃO é gasta). Acontece todo ano.
-
-   dia / mes : a data (ex.: 5 de setembro = dia 5, mes 9)
-   ano       : o ano em que tudo começou (serve para contar os anos)
-   mensagem  : função que recebe "n" = quantos anos se passaram
-
-   Para adicionar outra data, copie um bloco { ... }, e mude os dados.
-   Use crases (`) nos textos para poder usar ${n}.
-   ============================================================ */
 
 const anosTexto = (n) => (n === 1 ? "1 ano" : `${n} anos`);
 
@@ -425,15 +408,6 @@ const DATAS_ESPECIAIS = [
       `Hoje faz ${anosTexto(n)} que a gente se conheceu pela internet. Quem diria que aquele primeiro contato viraria tudo isso? Obrigado por cada conversa desde então. ✨`
   }
 ];
-
-/* ============================================================
-   FOTOS
-   - Uma foto surpresa aparece no bilhete a cada FOTO_A_CADA mensagens.
-   - Todas ficam no botão "Nossas lembranças".
-   - As imagens ficam na pasta "fotos" (envie a pasta inteira ao GitHub).
-   - legenda é opcional: escreva algo curto, ex.: "Nosso primeiro encontro".
-   Para adicionar uma foto: coloque o arquivo em "fotos" e uma linha nova abaixo.
-   ============================================================ */
 
 const FOTO_A_CADA = 7;
 
