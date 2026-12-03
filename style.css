@@ -106,8 +106,7 @@ body {
   color: var(--rosa-escuro);
 }
 
-/* A única animação: o bilhete se revela quando ela clica */
-.bilhete.revelando .papel {
+{
   animation: revelar 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
@@ -197,7 +196,6 @@ body {
 
 .polaroid figcaption { color: var(--tinta); }
 
-/* ---------- Galeria ---------- */
 
 .botao-secundario {
   font: inherit;
